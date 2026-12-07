@@ -81,8 +81,16 @@ google_site_verification: # fill in to your verification string
 # ↑ --------------------------
 # The end of `jekyll-seo-tag` settings
 
-google_analytics:
-  id: 'G-N0BK6KLQXT' # fill in your Google Analytics ID
+# Web analytics. The Chirpy theme reads `analytics.<provider>.id` (the old
+# top-level `google_analytics:` key is ignored by this version).
+analytics:
+  google:
+    id: 'G-N0BK6KLQXT'
+  # goatcounter:            # enable once the site code exists on goatcounter.com
+  #   id: foundhack
+# Per-page view counter in posts (requires the matching analytics provider).
+# pageviews:
+#   provider: goatcounter
 
 # Prefer color scheme setting.
 #
