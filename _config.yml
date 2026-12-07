@@ -86,11 +86,11 @@ google_site_verification: # fill in to your verification string
 analytics:
   google:
     id: 'G-N0BK6KLQXT'
-  # goatcounter:            # enable once the site code exists on goatcounter.com
-  #   id: foundhack
+  goatcounter:
+    id: foundhack
 # Per-page view counter in posts (requires the matching analytics provider).
-# pageviews:
-#   provider: goatcounter
+pageviews:
+  provider: goatcounter
 
 # Prefer color scheme setting.
 #
