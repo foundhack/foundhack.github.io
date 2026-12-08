@@ -23,6 +23,7 @@ Edge m'a forcé à changer de méthode. Chrome acceptait encore un binaire posé
 - Injecteur : `OpenProcess` → `VirtualAllocEx` → `WriteProcessMemory(chemin DLL)` → `CreateRemoteThread(LoadLibraryW)`.
 - Piège : `LoadLibraryW` d'un module déjà chargé ne relance pas `DllMain` → nom de DLL unique à chaque injection.
 - Résultat mesuré : clé de 32 octets, 38/38 cookies v20 Edge déchiffrés, 0 placeholder. En contexte utilisateur non-admin : 108 cookies Edge, 0 placeholder.
+- Si tu n'as pas lu le début : [De DPAPI à l'App-Bound Encryption]({% post_url 2026-12-07-abe-ancienne-technique %}) couvre le blob `APPB` et le rôle d'`IElevator`.
 
 ---
 
