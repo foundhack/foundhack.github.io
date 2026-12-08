@@ -9,6 +9,7 @@ order: 2
 **Public :** hackers, pentesters certifiés, débutants motivés.
 **Labo :** VM Windows 11, Edge 158.0.4370.45, clang/mingw (build de la DLL), Go 1.24 (injecteur).
 **Portée :** recherche personnelle sur mon propre labo, rien de destructif, rien de réel exfiltré.
+**Date des tests :** 7-8 décembre 2026. Les verdicts AV et les numéros de version cités sont datés : ce qui est « indétecté » aujourd'hui ne le sera pas forcément demain.
 
 > **Suite de l'article précédent** : [ De DPAPI à l'App-Bound Encryption]({% post_url 2026-12-07-abe-ancienne-technique %}). Cet article suppose que tu connais le blob `APPB` et le rôle d'`IElevator`.
 
@@ -212,10 +213,10 @@ stage=5 hr=0x00000000 lastErr=0 keyLen=32 keyWritten=1
 
 - **Chrome sans admin** : pas encore, il faudrait injecter dans `chrome.exe` au lieu de copier dans `Program Files`.
 - **ARM64** : non couvert.
-- **Détections AV** : Defender et ClamAV ne détectent pas ces builds ; Kaspersky avait détecté les anciens builds (`HEUR:Exploit.Win32.BypassUAC.b`, lié au bypass UAC, retiré depuis du build par défaut) ; VirusTotal reste le thermomètre biaisé du partage d'échantillons. Ce n'est pas un outil d'évasion EDR.
+- **Détections AV (mesuré le 7-8 décembre 2026)** : à cette date, Defender (signatures 1.463.649.0) et ClamAV 1.5.5 ne détectaient pas ces builds ; Kaspersky avait détecté les anciens builds (`HEUR:Exploit.Win32.BypassUAC.b`, lié au bypass UAC, retiré depuis du build par défaut) ; VirusTotal reste le thermomètre biaisé du partage d'échantillons. Ces résultats sont un instantané : les signatures évoluent, re-teste avant de conclure. Ce n'est pas un outil d'évasion EDR.
 - **DBSC / Device Bound Session Credentials** : les cookies liés au device restent inutilisables ailleurs même volés.
 
-> **Anecdote.** La détection Kaspersky n'est pas tombée sur l'injection : elle visait le bypass UAC (`HEUR:Exploit.Win32.BypassUAC.b`), c'est-à-dire l'auto-élévation. On a donc sorti tout ce code du build par défaut (build tag `uacbypass`) et rendu l'élévation opt-in. Le résultat VT est passé de 14 à 8 détections sur la variante stripée, et l'ABE Edge continue de fonctionner sans élévation.
+> **Anecdote.** La détection Kaspersky n'est pas tombée sur l'injection : elle visait le bypass UAC (`HEUR:Exploit.Win32.BypassUAC.b`), c'est-à-dire l'auto-élévation. On a donc sorti tout ce code du build par défaut (build tag `uacbypass`) et rendu l'élévation opt-in. Le résultat VT est passé de 14 à 8 détections sur la variante stripée (mesuré le 8 décembre 2026), et l'ABE Edge continue de fonctionner sans élévation.
 
 ---
 
